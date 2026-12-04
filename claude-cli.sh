@@ -85,7 +85,7 @@ ENV PATH=/home/claude/.npm/bin:$PATH
 RUN groupmod -g $gid -n claude node && \
     usermod -u $uid -l claude -d /home/claude -m node
 USER claude
-RUN npm install -g @anthropic-ai/claude-code
+RUN npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code && claude --version
 ENTRYPOINT ["claude"]
 EOF
 		cleanup_tmp=1
